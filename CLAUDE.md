@@ -57,6 +57,7 @@ Depends only on `arras` (`arras-energy/arras`), through public modules:
 ```bash
 python3.12 -m venv .venv && . .venv/bin/activate
 pip install --upgrade pip && pip install -e . pytest pytest-cov
+pip install --no-deps "arras-assert @ git+https://github.com/arras-energy/arras-assert"
 pytest --cov
 python3 src/climate/_validate/validate_reference.py
 python3 .github/check_manifest.py
@@ -74,8 +75,9 @@ a push here.
 ## Known rough edges (don't "fix" silently; mention or ask)
 
 - The ported autotests declare GLM stand-ins for the `tape`,
-  `residential`, and `generators` classes (`_test/data/*.glm`), so the
-  tests do not depend on other module distributions (decision 1.3).
+  `residential`, and `generators` classes (`_test/data/*.glm`); two
+  autotests load `module assert;`, so the tests need `arras-assert`
+  (decision 1.3).
 - `arras` reads only `starttime` in a clock block and refuses object
   names with spaces; the autotests are changed for both (`arras` open
   question 8).

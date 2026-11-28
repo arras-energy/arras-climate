@@ -80,7 +80,7 @@ adds, moves, or deletes a file.
 | `LICENSE` | MIT | |
 | `.gitignore` | | |
 | `.gitattributes` | line endings; weather files kept byte for byte | |
-| `.github/workflows/validate.yaml` | CI: manifest, pylint, tests, coverage | also weekly |
+| `.github/workflows/validate.yaml` | CI: manifest, pylint, tests, coverage | also weekly; installs `arras-assert` for two autotests |
 | `.github/workflows/deploy-pages.yml` | docs and coverage report to GitHub Pages | after Validation on `main` |
 | `.github/workflows/approved-issue.yaml` | closes new contributors' PRs without an approved issue | |
 | `.github/workflows/assign-issues.yaml` | assigns unassigned issues | |

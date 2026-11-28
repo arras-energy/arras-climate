@@ -46,6 +46,9 @@ jobs:
       run: |
         pip install --upgrade pip
         pip install . pytest pytest-cov pylint   # non-editable: catches packaging mistakes; installs arras from its main
+        # two ported autotests (test_WA-Yakima-tmy3.glm, test_solar_opt.glm) load the assert module,
+        # which is in its own distribution; --no-deps keeps the arras just installed
+        pip install --no-deps "arras-assert @ git+https://github.com/arras-energy/arras-assert"
 
     - name: Check manifest
       run: |

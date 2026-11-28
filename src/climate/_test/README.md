@@ -6,13 +6,15 @@ From the repository root:
 	python3.12 -m venv .venv
 	. .venv/bin/activate
 	pip install -e . pytest pytest-cov
+	pip install --no-deps "arras-assert @ git+https://github.com/arras-energy/arras-assert"
 	pytest --cov
 
 The package must be installed (editable or not), because `Model` finds the
 module through the `arras.modules` entry point in `pyproject.toml`;
 installing it installs `arras` from its `main` unless one is installed
 (install an `arras` working copy first, `pip install -e ../arras`, to test
-against it). The tests use no network and no credentials, and finish in
+against it). `test_WA-Yakima-tmy3.glm` and `test_solar_opt.glm` load
+`module assert;`, so `arras-assert` must be installed. The tests use no network and no credentials, and finish in
 under a minute (most of it in the cloud model tests). The repository's
 `conftest.py` sets `arras.model.Model.module_installer` to `None`, so no
 test installs a module distribution (decision 1.3). This folder's

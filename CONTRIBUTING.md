@@ -71,6 +71,7 @@ taking it.
        . .venv/bin/activate
        pip install --upgrade pip
        pip install -e . pytest      # installs arras from its main
+       pip install --no-deps "arras-assert @ git+https://github.com/arras-energy/arras-assert"  # two autotests load module assert
 
 3. Make your changes. Follow the conventions in [CLAUDE.md](CLAUDE.md) and
    the decisions in [DESIGN.md](DESIGN.md); match the existing code style and

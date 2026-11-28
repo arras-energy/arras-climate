@@ -57,13 +57,14 @@ Other `arras` modules read climate objects: `generators` (`solar`, `windturb_dg`
 ```bash
 python3.12 -m venv .venv && . .venv/bin/activate
 pip install -e . pytest pytest-cov
+pip install --no-deps "arras-assert @ git+https://github.com/arras-energy/arras-assert"
 pytest --cov                                            # tests, with coverage
 python3 src/climate/_validate/validate_reference.py    # values against gridlabd's
 python3 .github/check_manifest.py                       # MANIFEST.md covers every file
 make docs                                               # documentation in docs/
 ```
 
-To test with an `arras` working copy rather than its `main`, install it first (`pip install -e ../arras`); `pip` keeps it. See `src/climate/_test/README.md` for what the tests check and `src/climate/_validate/README.md` for the validation. The coverage report for `main` is published at https://arras-energy.github.io/arras-climate/coverage/.
+Two ported gridlabd autotests load the `assert` module, so the tests need `arras-assert`; `--no-deps` keeps the installed `arras`. To test with an `arras` working copy rather than its `main`, install it first (`pip install -e ../arras`); `pip` keeps it. See `src/climate/_test/README.md` for what the tests check and `src/climate/_validate/README.md` for the validation. The coverage report for `main` is published at https://arras-energy.github.io/arras-climate/coverage/.
 
 Contributors: see [CONTRIBUTING.md](CONTRIBUTING.md). The design and its decisions are in [DESIGN.md](DESIGN.md), and a map of the files in [MANIFEST.md](MANIFEST.md).
 

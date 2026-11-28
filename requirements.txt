@@ -1,0 +1,4 @@
+# The Arras Energy GridLAB-D engine (the climate module uses its folders,
+# globals, model, classes, modules, units, runner, exceptions, and exit
+# codes); the standard library otherwise
+arras @ git+https://github.com/arras-energy/arras

@@ -1,0 +1,60 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.dynamic]
+dependencies = {file=["requirements.txt"]}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["climate*"]
+
+[project]
+name = "arras-climate"
+version = "0.0.0"
+description = "Arras Energy GridLAB-D climate module"
+authors = [
+    {name = "David P. Chassin <dchassin@eudoxys.com>"},
+    ]
+maintainers = [
+    {name = "David P. Chassin <dchassin@eudoxys.com>"},
+    ]
+readme = "README.md"
+requires-python = "== 3.12.*"
+keywords = ["github","python","arras","gridlabd","climate","weather","tmy","solar"]
+license = "MIT"
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3 :: Only",
+    ]
+dynamic=["dependencies"]
+
+[project.urls]
+Homepage = "https://github.com/arras-energy/arras-climate"
+Documentation = "https://arras-energy.github.io/arras-climate"
+Repository = "https://github.com/arras-energy/arras-climate.git"
+Issues = "https://github.com/arras-energy/arras-climate/issues"
+
+# the gridlabd climate module (see arras.model.MODULE_ENTRY_POINTS)
+[project.entry-points."arras.modules"]
+climate = "climate:load"
+
+[tool.pytest.ini_options]
+testpaths = ["src/climate/_test"]
+
+# Test coverage (CI runs `pytest --cov`; needs pytest-cov)
+[tool.coverage.run]
+source_pkgs = ["climate"]
+omit = ["*/climate/_test/*", "*/climate/_validate/*"]
+branch = true
+relative_files = true
+
+[tool.coverage.paths]
+# CI installs non-editable: report site-packages files as the source tree
+source = ["src/climate/","*/site-packages/climate/"]
+
+[tool.coverage.report]
+show_missing = true
+skip_empty = true
+precision = 1

@@ -1,0 +1,21 @@
+all: docs test
+
+# documentation, as the Documentation workflow builds it (pdoc reads the docstrings)
+docs: .venv
+	.venv/bin/python3 -m pip install --upgrade pdoc .
+	.venv/bin/pdoc climate -o $@
+
+# fast tests with coverage (settings in pyproject.toml)
+test: .venv
+	.venv/bin/python3 -m pip install -e . pytest pytest-cov
+	.venv/bin/python3 -m pytest --cov
+
+# MANIFEST.md covers every tracked file
+manifest:
+	python3 .github/check_manifest.py
+
+.venv:
+	python3.12 -m venv .venv
+	.venv/bin/python3 -m pip install --upgrade pip
+
+.PHONY: all docs test manifest

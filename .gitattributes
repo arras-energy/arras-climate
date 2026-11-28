@@ -1,0 +1,4 @@
+* text=auto
+# weather files are kept byte for byte as published (the readers reproduce gridlabd's line handling)
+*.tmy3 -text
+*.tmy2 -text

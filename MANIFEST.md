@@ -23,6 +23,7 @@ adds, moves, or deletes a file.
 - Port or change an autotest: `src/climate/_test/data/` and its `README.md`; `src/climate/_test/test_climate_autotest.py`
 - Regenerate the gridlabd reference values: `src/climate/_test/data/reference/make_reference.py` with a gridlabd build; then the validation
 - Re-run the validation: `src/climate/_validate/validate_reference.py`; results in `src/climate/_validate/README.md`
+- Change the model editor (Arras Climate): `src/climate/editor/` (the objects and checks in `model.py`, the API in `server.py`, the page in `static/`); tests in `src/climate/editor/_test/`; the `arras --edit` API is `arras.editor` in `arras-energy/arras`; the page follows Arras PyPower (`src/pypower/editor/static/` in `arras-energy/arras-pypower`)
 - Update docs: the docstrings (pdoc), `README.md` (its examples are doctests)
 - Release: `pyproject.toml` version; see the eudoxys-package checklist
 
@@ -63,6 +64,27 @@ adds, moves, or deletes a file.
 | `src/climate/_validate/README.md` | validation: inputs, procedure, results | |
 | `src/climate/_validate/validate_reference.py` | error metrics against the gridlabd reference files | run by hand and by `_test/test_validate_reference.py` |
 
+## Model editor (Arras Climate)
+
+| Path | Purpose | Notes |
+|---|---|---|
+| `src/climate/editor/__init__.py` | package docs; `ClimateEditor`, `EDITOR`, the `arras.editors` entry point | imports no server (checked by `_test/test_editor_arras.py`) |
+| `src/climate/editor/__main__.py` | `python -m climate.editor serve|check|new` | |
+| `src/climate/editor/cli.py` | `main()`: serve, check, new | tested by `_test/test_editor_arras.py` |
+| `src/climate/editor/model.py` | `ClimateModel`: objects, globals, checks, GLM text, save | tested by `_test/test_editor_model.py` |
+| `src/climate/editor/server.py` | `create_app()`: Flask server and JSON API, `Editor` | tested by `_test/test_editor_server.py` |
+| `src/climate/editor/runjob.py` | `RunJob`: runs in a separate process | tested by `_test/test_editor_run.py` |
+| `src/climate/editor/claude.py` | Agent sessions (Anthropic Messages API) | tested by `_test/test_editor_claude.py` (fake client) |
+| `src/climate/editor/_read.py`, `src/climate/editor/_rename.py`, `src/climate/editor/_run.py` | the separate processes that read, rename, and run a model | private; also tested in process by `_test/test_editor_run.py` |
+| `src/climate/editor/_branding.py` | `APP_NAME = "Arras Climate"`, `APP_MARK` | private |
+| `src/climate/editor/README.md` | what the page takes from Arras PyPower, and the licenses | |
+| `src/climate/editor/LICENSE` | eudoxys/ppedit's MIT license (the page code adapted from Arras PyPower) | |
+| `src/climate/editor/static/index.html`, `src/climate/editor/static/app.js`, `src/climate/editor/static/style.css` | the editor page | `app.js` 1400 lines; read by section |
+| `src/climate/editor/static/vendor/plotly-basic.min.js`, `src/climate/editor/static/vendor/plotly-LICENSE.txt` | vendored Plotly (copied from Arras PyPower) | 1 MB minified; don't read |
+| `src/climate/editor/_test/README.md` | how to run the editor tests, what each checks | |
+| `src/climate/editor/_test/conftest.py` | `folder`, `yakima`, `dst`, `client`, `post` fixtures | copies of `src/climate/_test/data/` files |
+| `src/climate/editor/_test/test_editor_*.py` | editor tests | fast, no network |
+
 ## Repository
 
 | Path | Purpose | Notes |
@@ -74,7 +96,7 @@ adds, moves, or deletes a file.
 | `CONTRIBUTING.md` | contributor guide | approved-issue rule |
 | `TODO.md` | roadmap | |
 | `pyproject.toml` | packaging, entry point, pytest and coverage settings | version here |
-| `requirements.txt` | dependencies (`arras` from GitHub) | |
+| `requirements.txt` | dependencies (`arras` from GitHub; Flask for the editor) | |
 | `Makefile` | `make docs`, `make test`, `make manifest` | |
 | `conftest.py` | turns `arras` module installs off in tests | |
 | `LICENSE` | MIT | |
@@ -88,4 +110,4 @@ adds, moves, or deletes a file.
 
 ## Don't read
 
-`docs/` (generated), `htmlcov/`, `.venv/`, `*.egg-info/`, `src/climate/_test/data/WA-Yakima_Air_Terminal.tmy3` in full, `src/climate/_test/data/reference/*.csv` in full.
+`docs/` (generated), `htmlcov/`, `.venv/`, `*.egg-info/`, `src/climate/editor/static/vendor/`, `src/climate/_test/data/WA-Yakima_Air_Terminal.tmy3` in full, `src/climate/_test/data/reference/*.csv` in full.

@@ -9,6 +9,10 @@ dependencies = {file=["requirements.txt"]}
 where = ["src"]
 include = ["climate*"]
 
+# files the model editor reads at run time (climate.editor)
+[tool.setuptools.package-data]
+"climate.editor" = ["static/*.html", "static/*.css", "static/*.js", "static/vendor/*.js", "static/vendor/*.txt"]
+
 [project]
 name = "arras-climate"
 version = "0.0.0"
@@ -21,7 +25,7 @@ maintainers = [
     ]
 readme = "README.md"
 requires-python = "== 3.12.*"
-keywords = ["github","python","arras","gridlabd","climate","weather","tmy","solar"]
+keywords = ["github","python","arras","gridlabd","climate","weather","tmy","solar","editor"]
 license = "MIT"
 classifiers = [
     "Development Status :: 3 - Alpha",
@@ -40,13 +44,17 @@ Issues = "https://github.com/arras-energy/arras-climate/issues"
 [project.entry-points."arras.modules"]
 climate = "climate:load"
 
+# the climate module's model editor, Arras Climate (arras --edit; arras decision 16.6)
+[project.entry-points."arras.editors"]
+climate = "climate.editor:EDITOR"
+
 [tool.pytest.ini_options]
-testpaths = ["src/climate/_test"]
+testpaths = ["src/climate/_test", "src/climate/editor/_test"]
 
 # Test coverage (CI runs `pytest --cov`; needs pytest-cov)
 [tool.coverage.run]
 source_pkgs = ["climate"]
-omit = ["*/climate/_test/*", "*/climate/_validate/*"]
+omit = ["*/climate/_test/*", "*/climate/_validate/*", "*/climate/editor/_test/*"]
 branch = true
 relative_files = true
 

@@ -19,7 +19,9 @@ model loads the module (`arras` decision 6.17).
 
 - Docs site: https://arras-energy.github.io/arras-climate (pdoc from docstrings)
 - Maintainer: David P. Chassin
-- No CLI; the `arras` command runs models that use the module.
+- No console script; the `arras` command runs models that use the module, and
+  `arras --edit` opens the module's model editor, Arras Climate
+  (`climate.editor`, `python -m climate.editor`).
 
 ## Where things are
 
@@ -30,9 +32,10 @@ model loads the module (`arras` decision 6.17).
   `arras`. Group 1 is this distribution. Follow the decisions; ask before
   departing from one.
 
-Depends only on `arras` (`arras-energy/arras`), through public modules:
+Depends on `arras` (`arras-energy/arras`), through public modules:
 `arras.folders`, `globals`, `model`, `module`, `oclass`, `runner`,
-`units`, `exceptions`, `exitcodes`.
+`units`, `exceptions`, `exitcodes`, and `arras.editor` for the editor,
+which also needs Flask (decision 1.1).
 
 ## Core conventions
 
@@ -52,6 +55,20 @@ Depends only on `arras` (`arras-energy/arras`), through public modules:
   `climate._common.get_state()` (in `generators`, `residential`, and
   `commercial`, decision 1.2); keep them, or change `arras` with them.
 
+## Model editor (`src/climate/editor/`)
+
+Arras Climate (decisions 1.8 to 1.11) follows the page of Arras PyPower
+(`pypower.editor` in `arras-energy/arras-pypower`): its top bar, Results,
+Issues, Agent, and Settings tabs and its server protocol are adapted from
+there (record what was taken in the editor's `README.md`); keep them in
+step when Arras PyPower changes. Its Python code keeps this package's
+house style (spaces after commas), not ppedit's. `climate.editor`'s
+`__init__.py` must not import the server or Flask: `arras.editor.editors()`
+loads the entry point to list editors (`test_editor_arras.py` checks it).
+The model is read, renamed, and run in separate processes (`_read.py`,
+`_rename.py`, `_run.py`); values are checked with an in-process
+`arras.model.Model` that loads only this module.
+
 ## Build, test, docs
 
 ```bash
@@ -68,7 +85,9 @@ make docs
 install an `arras` working copy first (`pip install -e ../arras`) to test
 against it. Tests take under a minute (most of it the cloud model), need
 no network, and turn `arras` module installs off (`conftest.py`). The
-validation takes a few seconds and a test runs it. CI installs
+validation takes a few seconds and a test runs it. The editor tests
+(`src/climate/editor/_test/`) take a few seconds more; they start
+subprocesses and Flask test clients, and use no network. CI installs
 non-editable and also runs weekly, because `arras` `main` changes without
 a push here.
 

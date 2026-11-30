@@ -59,6 +59,13 @@ and `on_presync "python:climate.presync"`, and class `csv_reader` has
 `on_init "python:climate.reader_init"`. They call the behavior that each
 class's module documents.
 
+Model editor
+------------
+
+`climate.editor` is the module's model editor, Arras Climate, which
+`arras --edit` opens for models that load the module (the
+`arras.editors` entry point `climate`).
+
 Examples
 --------
 

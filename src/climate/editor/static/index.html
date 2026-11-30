@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="app-name" content="{{APP_NAME}}">
+<title>{{APP_NAME}}</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect width=%2216%22 height=%2216%22 rx=%223%22 fill=%22%231f6f5c%22/%3E%3Ccircle cx=%228%22 cy=%227%22 r=%223%22 fill=%22white%22/%3E%3Cpath d=%22M3 13h10%22 stroke=%22white%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="topbar">
+  <button id="brand" class="brand" title="About {{APP_NAME}}" aria-haspopup="dialog">{{APP_BRAND}}</button>
+  <div class="docinfo">
+    <input id="model-name" class="name-input" spellcheck="false" title="Model name">
+    <span id="dirty" class="dirty" title="Unsaved changes" hidden>●</span>
+    <div class="menu path-menu">
+      <button id="model-path" class="path"><span class="path-text"></span></button>
+      <div id="folder-menu" class="dropdown folders" role="dialog" aria-label="Choose the folder to save in"></div>
+    </div>
+  </div>
+  <div class="actions">
+    <div class="menu">
+      <button data-menu="new-menu">New ▾</button>
+      <div id="new-menu" class="dropdown">
+        <button data-action="new-empty">Empty model</button>
+        <div class="sep">Templates</div>
+        <div id="template-list"></div>
+      </div>
+    </div>
+    <div class="menu">
+      <button data-menu="open-menu" title="Open a .glm or .json model">Open ▾</button>
+      <div id="open-menu" class="dropdown">
+        <button data-action="open" title="Choose a model file on this computer">Local file…</button>
+        <div class="sep">From URL</div>
+        <form id="open-url-form" class="url-form" title="Download a .glm or .json model (the {{APP_NAME}} server downloads it)">
+          <input type="url" id="open-url" placeholder="https://…/model.glm" required spellcheck="false">
+          <button type="submit">Open</button>
+        </form>
+      </div>
+    </div>
+    <input type="file" id="file-input" accept=".glm,.json" hidden>
+    <button data-action="save" id="save-btn" title="Save to the open file (Ctrl+S)">Save</button>
+    <div class="menu">
+      <button data-menu="save-menu">Save as ▾</button>
+      <div id="save-menu" class="dropdown">
+        <div class="sep">Download</div>
+        <button data-action="download" data-format="glm">GridLAB-D module climate (.glm)</button>
+        <div class="sep">On the server machine</div>
+        <button data-action="save-as">Save to path…</button>
+      </div>
+    </div>
+    <span class="divider"></span>
+    <button data-action="undo" id="undo-btn" title="Undo (Ctrl+Z)">↶</button>
+    <button data-action="redo" id="redo-btn" title="Redo (Ctrl+Shift+Z)">↷</button>
+    <span class="divider"></span>
+    <span id="init-wrap" class="btn-wrap"><button class="primary" data-action="run" data-kind="init" id="init-btn" title="Load the weather files and initialize the objects">Initialize <span class="caret"></span></button></span>
+    <div class="menu">
+      <span id="run-wrap" class="btn-wrap"><button class="primary alt" data-menu="run-menu" id="run-btn" title="Run the model: choose how long">Run <span class="caret">▾</span></button></span>
+      <div id="run-menu" class="dropdown" role="menu"></div>
+    </div>
+    <span class="divider"></span>
+    <button data-action="exit" class="exit" title="Stop the {{APP_NAME}} server">Exit</button>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button data-view="results">Results <span class="status-dot" id="result-dot"></span></button>
+  <button data-view="issues">Issues <span class="count issues" id="issue-count"></span><span class="status-dot" id="issue-dot"></span></button>
+  <button data-view="agent" title="Agent sessions that edit the model">Agent <span class="status-dot" id="agent-dot"></span></button>
+  <button data-view="settings" title="Settings: module globals, display precision, agents">Settings</button>
+</nav>
+
+<main id="main">
+  <section id="view-table" class="view">
+    <div class="table-tools">
+      <button data-action="add-row" id="add-btn">+ Add object</button>
+      <button data-action="dup-row" title="Duplicate the selected objects">Duplicate</button>
+      <button data-action="del-rows" class="danger">Delete selected</button>
+      <button data-action="import-rows" id="import-btn" title="Read objects from a CSV file with a name column">Import…</button>
+      <button data-action="export-rows" id="export-btn">Export</button>
+      <input type="file" id="table-input" accept=".csv,text/csv" hidden>
+      <label class="inline" title="Show every property of the class, not only those the objects set"><input type="checkbox" id="all-columns"> All properties</label>
+      <input id="filter" type="search" placeholder="Filter objects…">
+      <span class="hint" id="table-hint"></span>
+    </div>
+    <div class="table-body">
+      <div class="table-wrap"><table id="grid"></table></div>
+      <aside id="inspector" class="inspector" hidden></aside>
+    </div>
+  </section>
+  <section id="view-results" class="view"></section>
+  <section id="view-issues" class="view"></section>
+  <section id="view-settings" class="view">
+    <div class="settings">
+      <h2>Module globals</h2>
+      <div id="global-settings" class="settings-group"></div>
+      <h2>Display precision</h2>
+      <div id="precision-settings" class="settings-group"></div>
+      <h2>Agents</h2>
+      <div id="agent-settings" class="settings-group"></div>
+    </div>
+  </section>
+  <section id="view-agent" class="view">
+    <div class="claude-tools">
+      <input id="claude-title" placeholder="Session title (optional)" size="22">
+      <select id="claude-model" title="Claude model"></select>
+      <label title="Let Claude search the web and download public data"><input type="checkbox" id="claude-web"> Web data</label>
+      <label title="Let Claude read files in a folder on the server machine"><input type="checkbox" id="claude-local"> Local files</label>
+      <input id="claude-root" placeholder="Local data folder" size="30" title="Folder Claude may read (default: the model file's folder)">
+      <button class="primary" data-action="claude-new">+ New session</button>
+      <span class="hint" id="claude-hint">Each change Claude makes is one undoable edit.</span>
+    </div>
+    <nav class="claude-tabs" id="claude-tabs"></nav>
+    <div class="claude-sessions" id="claude-sessions"></div>
+  </section>
+</main>
+
+<div id="busy" class="busy" role="status" aria-live="polite"><div class="busy-bar"></div><span class="busy-text"><span class="busy-label">Loading…</span><button type="button" class="busy-stop" hidden title="Stop the run (its process is ended; the model is not changed)">Stop</button></span></div>
+<div id="toast" class="toast" hidden></div>
+<dialog id="about" class="about" aria-labelledby="about-title"></dialog>
+<dialog id="server-down" class="server-down" aria-labelledby="server-down-title"></dialog>
+<script src="/static/app.js"></script>
+</body>
+</html>

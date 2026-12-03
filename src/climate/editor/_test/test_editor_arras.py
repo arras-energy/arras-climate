@@ -14,7 +14,7 @@ def test_entry_point(dst):
     editor = get_editor("climate")
     assert isinstance(editor, ClimateEditor) and isinstance(editor, Editor)
     assert editor.to_dict() == {"module": "climate", "title": "Arras Climate", "formats": ["glm", "json"],
-        "templates": ["tmy", "csv"], "new_formats": ["glm", "json"]}
+        "templates": ["tmy", "csv"], "embeds": False, "new_formats": ["glm", "json"]}
     assert any(isinstance(x, ClimateEditor) for x in editors_for(dst))
 
 def test_command():

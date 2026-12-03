@@ -1,0 +1,963 @@
+{
+  "module": "climate",
+  "generator": ".github/datamodel.py",
+  "globals": {
+    "climate::message_flags": {
+      "type": "set",
+      "unit": null,
+      "keywords": {
+        "QUIET": 65536,
+        "WARNING": 131072,
+        "DEBUG": 262144,
+        "VERBOSE": 524288
+      },
+      "access": "PUBLIC",
+      "default": "",
+      "description": "module message control flags"
+    },
+    "climate::library_path": {
+      "type": "char1024",
+      "unit": null,
+      "keywords": {},
+      "access": "PUBLIC",
+      "default": "~/.arras/share/weather/US",
+      "description": null
+    }
+  },
+  "classes": {
+    "climate": {
+      "parent": null,
+      "python": "climate.climate.Climate",
+      "summary": "Weather (class `climate`)",
+      "passconfig": [
+        "PRETOPDOWN",
+        "AUTOLOCK"
+      ],
+      "trl": 0,
+      "events": {
+        "init": "python:climate.init",
+        "presync": "python:climate.presync"
+      },
+      "properties": {
+        "solar_elevation": {
+          "type": "double",
+          "unit": "rad",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [
+            "OUTPUT"
+          ],
+          "default": "0.0",
+          "description": "solar elevation angle in radians"
+        },
+        "solar_azimuth": {
+          "type": "double",
+          "unit": "rad",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [
+            "OUTPUT"
+          ],
+          "default": "0.0",
+          "description": "solar azimuth angle in radians"
+        },
+        "solar_zenith": {
+          "type": "double",
+          "unit": "rad",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [
+            "OUTPUT"
+          ],
+          "default": "0.0",
+          "description": "solar zenith angle in radians"
+        },
+        "city": {
+          "type": "char256",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "",
+          "description": "weather data city name"
+        },
+        "tmyfile": {
+          "type": "char1024",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [
+            "REQUIRED"
+          ],
+          "default": "",
+          "description": "weather data file name"
+        },
+        "temperature": {
+          "type": "double",
+          "unit": "degF",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [
+            "OUTPUT"
+          ],
+          "default": "59.0 degF",
+          "description": "current temperature"
+        },
+        "humidity": {
+          "type": "double",
+          "unit": "pu",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [
+            "OUTPUT"
+          ],
+          "default": "75%",
+          "description": "current humidity"
+        },
+        "solar_flux": {
+          "type": "double",
+          "unit": "W/sf",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [
+            "OUTPUT"
+          ],
+          "default": "0.0",
+          "description": "current solar irradiance (9 orientiations)"
+        },
+        "solar_direct": {
+          "type": "double",
+          "unit": "W/sf",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [
+            "OUTPUT"
+          ],
+          "default": "0.0",
+          "description": "solar direct irradiance"
+        },
+        "solar_diffuse": {
+          "type": "double",
+          "unit": "W/sf",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [
+            "OUTPUT"
+          ],
+          "default": "0.0",
+          "description": "solar diffuse irradiance"
+        },
+        "solar_global": {
+          "type": "double",
+          "unit": "W/sf",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [
+            "OUTPUT"
+          ],
+          "default": "0.0",
+          "description": "solar global flux irradiance"
+        },
+        "extraterrestrial_global_horizontal": {
+          "type": "double",
+          "unit": "W/sf",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [
+            "OUTPUT"
+          ],
+          "default": "0.0",
+          "description": "solar global extraterrestrial irradiance"
+        },
+        "extraterrestrial_direct_normal": {
+          "type": "double",
+          "unit": "W/sf",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [
+            "OUTPUT"
+          ],
+          "default": "1367 W/m^2",
+          "description": "solar direct normal extraterrestrial irradiance"
+        },
+        "pressure": {
+          "type": "double",
+          "unit": "mbar",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [
+            "OUTPUT"
+          ],
+          "default": "1013.25 mbar",
+          "description": "current air pressure"
+        },
+        "wind_speed": {
+          "type": "double",
+          "unit": "m/s",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [
+            "OUTPUT"
+          ],
+          "default": "0.0",
+          "description": "current wind speed"
+        },
+        "wind_dir": {
+          "type": "double",
+          "unit": "deg",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [
+            "OUTPUT"
+          ],
+          "default": "0.0",
+          "description": "current direction in degrees"
+        },
+        "wind_gust": {
+          "type": "double",
+          "unit": "m/s",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [
+            "OUTPUT"
+          ],
+          "default": "0.0",
+          "description": "current wind gusts"
+        },
+        "record.low": {
+          "type": "double",
+          "unit": "degF",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [
+            "OUTPUT"
+          ],
+          "default": "0.0",
+          "description": "record low temperature observed"
+        },
+        "record.low_day": {
+          "type": "int32",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [
+            "OUTPUT"
+          ],
+          "default": "0",
+          "description": "day of year for record low observation"
+        },
+        "record.high": {
+          "type": "double",
+          "unit": "degF",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [
+            "OUTPUT"
+          ],
+          "default": "0.0",
+          "description": "record high temperature observed"
+        },
+        "record.high_day": {
+          "type": "int32",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [
+            "OUTPUT"
+          ],
+          "default": "0",
+          "description": "day of year for record high observation"
+        },
+        "record.solar": {
+          "type": "double",
+          "unit": "W/sf",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [
+            "OUTPUT"
+          ],
+          "default": "0.0",
+          "description": "record high solar irradiance observed"
+        },
+        "rainfall": {
+          "type": "double",
+          "unit": "in/h",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [
+            "OUTPUT"
+          ],
+          "default": "0.0",
+          "description": "rainfall observed"
+        },
+        "snowdepth": {
+          "type": "double",
+          "unit": "in",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [
+            "OUTPUT"
+          ],
+          "default": "0.0",
+          "description": "snow depth observed"
+        },
+        "interpolate": {
+          "type": "enumeration",
+          "unit": null,
+          "keywords": {
+            "QUADRATIC": 2,
+            "LINEAR": 1,
+            "NONE": 0
+          },
+          "access": "PUBLIC",
+          "flags": [
+            "OUTPUT"
+          ],
+          "default": "NONE",
+          "description": "the interpolation mode used on the climate data"
+        },
+        "solar_horiz": {
+          "type": "double",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [
+            "OUTPUT"
+          ],
+          "default": "0.0",
+          "description": "solar flux on horizontal surface"
+        },
+        "solar_north": {
+          "type": "double",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [
+            "OUTPUT"
+          ],
+          "default": "0.0",
+          "description": "solar flux on north surface"
+        },
+        "solar_northeast": {
+          "type": "double",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [
+            "OUTPUT"
+          ],
+          "default": "0.0",
+          "description": "solar flux on northeast surface"
+        },
+        "solar_east": {
+          "type": "double",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [
+            "OUTPUT"
+          ],
+          "default": "0.0",
+          "description": "solar flux on east surface"
+        },
+        "solar_southeast": {
+          "type": "double",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [
+            "OUTPUT"
+          ],
+          "default": "0.0",
+          "description": "solar flux on southeast surface"
+        },
+        "solar_south": {
+          "type": "double",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [
+            "OUTPUT"
+          ],
+          "default": "0.0",
+          "description": "solar flux on south surface"
+        },
+        "solar_southwest": {
+          "type": "double",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [
+            "OUTPUT"
+          ],
+          "default": "0.0",
+          "description": "solar flux on southwest surface"
+        },
+        "solar_west": {
+          "type": "double",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [
+            "OUTPUT"
+          ],
+          "default": "0.0",
+          "description": "solar flux on west surface"
+        },
+        "solar_northwest": {
+          "type": "double",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [
+            "OUTPUT"
+          ],
+          "default": "0.0",
+          "description": "solar flux on northwest surface"
+        },
+        "solar_raw": {
+          "type": "double",
+          "unit": "W/sf",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [
+            "OUTPUT"
+          ],
+          "default": "0.0",
+          "description": "raw solar flux"
+        },
+        "ground_reflectivity": {
+          "type": "double",
+          "unit": "pu",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [
+            "OUTPUT"
+          ],
+          "default": "0.3 pu",
+          "description": "ground reflectivity observed"
+        },
+        "reader": {
+          "type": "object",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": null,
+          "description": "weather reader object",
+          "references": [
+            "csv_reader"
+          ]
+        },
+        "forecast": {
+          "type": "char1024",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "",
+          "description": "forecasting specifications"
+        },
+        "cloud_model": {
+          "type": "enumeration",
+          "unit": null,
+          "keywords": {
+            "CUMULUS": 1,
+            "NONE": 0
+          },
+          "access": "PUBLIC",
+          "flags": [
+            "OUTPUT"
+          ],
+          "default": "NONE",
+          "description": "the cloud model to use"
+        },
+        "cloud_opacity": {
+          "type": "double",
+          "unit": "pu",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [
+            "OUTPUT"
+          ],
+          "default": "1.0 pu",
+          "description": "cloud opacity factor"
+        },
+        "opq_sky_cov": {
+          "type": "double",
+          "unit": "pu",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [
+            "OUTPUT"
+          ],
+          "default": "0.0",
+          "description": "cloud sky coverage factor"
+        },
+        "cloud_speed_factor": {
+          "type": "double",
+          "unit": "pu",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [
+            "OUTPUT"
+          ],
+          "default": "1.0 pu",
+          "description": "cloud speed factor"
+        },
+        "solar_cloud_direct": {
+          "type": "double",
+          "unit": "W/sf",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [
+            "OUTPUT"
+          ],
+          "default": "0.0",
+          "description": "cloud direct irradiance"
+        },
+        "solar_cloud_diffuse": {
+          "type": "double",
+          "unit": "W/sf",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [
+            "OUTPUT"
+          ],
+          "default": "0.0",
+          "description": "cloud diffuse irradiance"
+        },
+        "solar_cloud_global": {
+          "type": "double",
+          "unit": "W/sf",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [
+            "OUTPUT"
+          ],
+          "default": "0.0",
+          "description": "cloud global irradiance"
+        },
+        "cloud_alpha": {
+          "type": "double",
+          "unit": "pu",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [
+            "OUTPUT"
+          ],
+          "default": "400 pu",
+          "description": "cloud alpha"
+        },
+        "cloud_num_layers": {
+          "type": "double",
+          "unit": "pu",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [
+            "OUTPUT"
+          ],
+          "default": "40 pu",
+          "description": "number of cloud layers"
+        },
+        "cloud_aerosol_transmissivity": {
+          "type": "double",
+          "unit": "pu",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [
+            "OUTPUT"
+          ],
+          "default": "0.95 pu",
+          "description": "cloud aerosal transmissivity"
+        },
+        "heat_index": {
+          "type": "double",
+          "unit": "degF",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [
+            "OUTPUT"
+          ],
+          "default": "0.0",
+          "description": "heat index based on temperature and humidity"
+        }
+      }
+    },
+    "weather": {
+      "parent": null,
+      "python": "climate.weather.Weather",
+      "summary": "Weather samples (class `weather`)",
+      "passconfig": [],
+      "trl": 2,
+      "events": {},
+      "properties": {
+        "temperature": {
+          "type": "double",
+          "unit": "degF",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [
+            "OUTPUT"
+          ],
+          "default": "0.0 degF",
+          "description": "dry-bulb air temperature"
+        },
+        "humidity": {
+          "type": "double",
+          "unit": "%",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [
+            "OUTPUT"
+          ],
+          "default": "0%",
+          "description": "relative humidity"
+        },
+        "solar_direct": {
+          "type": "double",
+          "unit": "W/sf",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0.0 W/sf",
+          "description": "direct solar flux"
+        },
+        "solar_diffuse": {
+          "type": "double",
+          "unit": "W/sf",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [
+            "OUTPUT"
+          ],
+          "default": "0.0 W/sf",
+          "description": "diffuse solar flux"
+        },
+        "solar_global": {
+          "type": "double",
+          "unit": "W/sf",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [
+            "OUTPUT"
+          ],
+          "default": "0.0 W/sf",
+          "description": "global solar flux"
+        },
+        "global_horizontal_extra": {
+          "type": "double",
+          "unit": "W/sf",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [
+            "OUTPUT"
+          ],
+          "default": "0.0 W/sf",
+          "description": "horizontal surface solar flux"
+        },
+        "wind_speed": {
+          "type": "double",
+          "unit": "mph",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [
+            "OUTPUT"
+          ],
+          "default": "0.0 mph",
+          "description": "wind speed"
+        },
+        "wind_dir": {
+          "type": "double",
+          "unit": "deg",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [
+            "OUTPUT"
+          ],
+          "default": "0.0 deg",
+          "description": "wind direction"
+        },
+        "opq_sky_cov": {
+          "type": "double",
+          "unit": "pu",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [
+            "OUTPUT"
+          ],
+          "default": "0.0 pu",
+          "description": "opaque sky cover"
+        },
+        "tot_sky_cov": {
+          "type": "double",
+          "unit": "pu",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [
+            "OUTPUT"
+          ],
+          "default": "0.0 pu",
+          "description": "total sky cover"
+        },
+        "rainfall": {
+          "type": "double",
+          "unit": "in/h",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [
+            "OUTPUT"
+          ],
+          "default": "0.0 in/h",
+          "description": "rainfall rate"
+        },
+        "snowdepth": {
+          "type": "double",
+          "unit": "in",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [
+            "OUTPUT"
+          ],
+          "default": "0.0 in",
+          "description": "depth of snow on the ground"
+        },
+        "pressure": {
+          "type": "double",
+          "unit": "mbar",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [
+            "OUTPUT"
+          ],
+          "default": "0.0 mbar",
+          "description": "air pressure"
+        },
+        "month": {
+          "type": "int16",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [
+            "OUTPUT"
+          ],
+          "default": "0",
+          "description": "current month"
+        },
+        "day": {
+          "type": "int16",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [
+            "OUTPUT"
+          ],
+          "default": "0",
+          "description": "current day"
+        },
+        "hour": {
+          "type": "int16",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [
+            "OUTPUT"
+          ],
+          "default": "0",
+          "description": "current hour"
+        },
+        "minute": {
+          "type": "int16",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [
+            "OUTPUT"
+          ],
+          "default": "0",
+          "description": "current minute"
+        },
+        "second": {
+          "type": "int16",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [
+            "OUTPUT"
+          ],
+          "default": "0",
+          "description": "current second"
+        }
+      }
+    },
+    "csv_reader": {
+      "parent": null,
+      "python": "climate.csv_reader.CsvReader",
+      "summary": "CSV weather files (class `csv_reader`)",
+      "passconfig": [],
+      "trl": 0,
+      "events": {
+        "init": "python:climate.reader_init"
+      },
+      "properties": {
+        "index": {
+          "type": "int32",
+          "unit": null,
+          "keywords": {},
+          "access": "REFERENCE",
+          "flags": [],
+          "default": "0",
+          "description": "reader line index"
+        },
+        "city_name": {
+          "type": "char32",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "",
+          "description": "name of city"
+        },
+        "state_name": {
+          "type": "char32",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "",
+          "description": "name of state/province"
+        },
+        "lat_deg": {
+          "type": "double",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0.0",
+          "description": "latitude degrees"
+        },
+        "lat_min": {
+          "type": "double",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0.0",
+          "description": "latitude minutes"
+        },
+        "long_deg": {
+          "type": "double",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0.0",
+          "description": "longitude degrees"
+        },
+        "long_min": {
+          "type": "double",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0.0",
+          "description": "longitude minutes"
+        },
+        "low_temp": {
+          "type": "double",
+          "unit": null,
+          "keywords": {},
+          "access": "REFERENCE",
+          "flags": [],
+          "default": "0.0",
+          "description": "lowest temperature"
+        },
+        "high_temp": {
+          "type": "double",
+          "unit": null,
+          "keywords": {},
+          "access": "REFERENCE",
+          "flags": [],
+          "default": "0.0",
+          "description": "highest temperature"
+        },
+        "peak_solar": {
+          "type": "double",
+          "unit": null,
+          "keywords": {},
+          "access": "REFERENCE",
+          "flags": [],
+          "default": "0.0",
+          "description": "peak solar flux"
+        },
+        "elevation": {
+          "type": "int32",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0",
+          "description": "elevation"
+        },
+        "status": {
+          "type": "enumeration",
+          "unit": null,
+          "keywords": {
+            "ERROR": 2,
+            "OPEN": 1,
+            "INIT": 0
+          },
+          "access": "REFERENCE",
+          "flags": [],
+          "default": "0",
+          "description": "reader status"
+        },
+        "timefmt": {
+          "type": "char32",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "",
+          "description": "time format"
+        },
+        "timezone": {
+          "type": "char32",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "",
+          "description": "timezone"
+        },
+        "timezone_offset": {
+          "type": "double",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0.0",
+          "description": "timezone offset"
+        },
+        "columns": {
+          "type": "char256",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "",
+          "description": "column names"
+        },
+        "filename": {
+          "type": "char256",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "",
+          "description": "filename"
+        }
+      }
+    }
+  }
+}

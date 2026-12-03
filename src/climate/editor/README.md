@@ -1,7 +1,7 @@
 # Arras Climate (`climate.editor`)
 
-The model editor of the `climate` module (`DESIGN.md` decisions 1.8 to
-1.11). Its page follows Arras PyPower, the editor of the `pypower` module
+The model editor of the `climate` module (`DESIGN.md` decisions 1.9 to
+1.12). Its page follows Arras PyPower, the editor of the `pypower` module
 (`src/pypower/editor/` in
 [arras-energy/arras-pypower](https://github.com/arras-energy/arras-pypower)),
 which is [eudoxys/ppedit](https://github.com/eudoxys/ppedit) 0.5.1

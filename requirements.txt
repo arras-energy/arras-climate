@@ -1,4 +1,6 @@
 # The Arras Energy GridLAB-D engine (the climate module uses its folders,
 # globals, model, classes, modules, units, runner, exceptions, and exit
-# codes); the standard library otherwise
+# codes; the editor also uses arras.editor)
 arras @ git+https://github.com/arras-energy/arras
+# the model editor (climate.editor, arras --edit): Flask also comes with arras
+flask

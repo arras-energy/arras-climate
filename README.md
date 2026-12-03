@@ -52,6 +52,10 @@ The classes are registered in gridlabd's order, and the heat index (degF) is gri
 
 Other `arras` modules read climate objects: `generators` (`solar`, `windturb_dg`, `battery`), `residential` (`house`), `commercial` (`office`, `parking`), and `powerflow` (`pqload`, `building`).
 
+## Model editor
+
+`arras --edit site.glm` opens a model that uses the module in Arras Climate, the module's browser editor (also `python -m climate.editor serve site.glm`). It has one tab per class of the module, each a table of the model's objects; clicking an object opens a sidebar that edits its properties, with units converted and values checked as `arras` checks them. *Initialize* and *Run ▾* run the model and show the climate objects' weather on the Results tab; the Issues tab lists the model's problems and the run's errors; the Settings tab sets the `climate::` globals. Saving keeps the model's other objects. See https://arras-energy.github.io/arras-climate/climate/editor.html.
+
 ## Maintenance
 
 ```bash

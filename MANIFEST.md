@@ -107,7 +107,8 @@ adds, moves, or deletes a file.
 | `.gitattributes` | line endings; weather files kept byte for byte | |
 | `.github/workflows/validate.yaml` | CI: manifest, data model, pylint, tests, coverage | also weekly; installs `arras-assert` for two autotests |
 | `.github/workflows/deploy-pages.yml` | docs and coverage report to GitHub Pages | after Validation on `main` |
-| `.github/workflows/approved-issue.yaml` | closes new contributors' PRs without an approved issue | |
+| `.github/workflows/approved-issue.yaml` | closes new contributors' PRs without an approved issue | `workflow_run` after the trigger below; runs from `main` |
+| `.github/workflows/approved-issue-trigger.yaml` | starts the approved-issue check for each opened, reopened, or edited PR | `pull_request`, read-only, runs no PR code |
 | `.github/workflows/assign-issues.yaml` | assigns unassigned issues | |
 | `.github/check_manifest.py` | checks this file | |
 | `.github/datamodel.py` | writes `DATAMODEL.json` and `DATAMODEL.md` from the registered classes; `--check` reports them out of date | run by hand and by CI (`--check`); only `REFERENCES` and `GROUPS` are module-specific |

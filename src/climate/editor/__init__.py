@@ -168,9 +168,13 @@ class ClimateEditor(Editor):
     """The classes the editor writes (`climate.editor.model.OWNS`)"""
 
     def command(self, path:str, host:str, port:int, token:str) -> list[str]:
-        """`python -m climate.editor serve PATH --no-browser --host HOST -p PORT --token TOKEN`"""
+        """`python -m climate.editor serve PATH --no-browser --host HOST -p PORT --token=TOKEN`
+
+        The token is passed as one `--token=TOKEN` argument, because a token
+        that starts with `-` (`secrets.token_urlsafe()` makes one about once
+        in 64) would be read by argparse as another option"""
         return [sys.executable, "-m", "climate.editor", "serve", path, "--no-browser",
-            "--host", host, "-p", str(port), "--token", token]
+            "--host", host, "-p", str(port), f"--token={token}"]
 
     def templates(self) -> list[str]:
         """The templates of new models (`climate.editor.model.TEMPLATES`)"""

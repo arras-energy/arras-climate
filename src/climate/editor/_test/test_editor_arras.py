@@ -20,7 +20,16 @@ def test_entry_point(dst):
 def test_command():
     """The command `arras --edit` runs"""
     assert EDITOR.command("/m/site.glm", "127.0.0.1", 8123, "tok") == [sys.executable, "-m", "climate.editor",
-        "serve", "/m/site.glm", "--no-browser", "--host", "127.0.0.1", "-p", "8123", "--token", "tok"]
+        "serve", "/m/site.glm", "--no-browser", "--host", "127.0.0.1", "-p", "8123", "--token=tok"]
+
+def test_command_token_dash(tmp_path, capsys):
+    """A token that starts with '-' is parsed as the token (secrets.token_urlsafe() makes one
+    about once in 64); `check` in place of `serve` starts no server"""
+    from climate.editor import cli # pylint: disable=import-outside-toplevel
+    args = EDITOR.command(str(tmp_path / "none.glm"), "127.0.0.1", 8123, "-abc_DEF")[3:]
+    assert args[0] == "serve" and args[-1] == "--token=-abc_DEF"
+    cli.main(["check"] + args[1:]) # argparse exits (SystemExit 2) when it reads the token as an option
+    assert "expected one argument" not in capsys.readouterr().err
 
 def test_light_import():
     """Loading the entry point does not import the server (arras decision 16.6)"""
